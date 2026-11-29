@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Activate</title>
+<style>
+body{margin:0;font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;background:#f4f6f8;color:#1b2430;padding:22px}
+h1{font-size:20px;margin:0 0 6px;color:#1f3864}p{margin:6px 0;color:#4b5563}
+.box{background:#fff;border:1px solid #dde2e8;border-radius:12px;padding:14px;margin-top:12px}
+.id{font:600 20px/1.2 ui-monospace,Consolas,monospace;letter-spacing:1px;color:#0f766e;user-select:all}
+textarea{width:100%;height:110px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font:12px ui-monospace,Consolas,monospace}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}button.pri{background:#0f766e;color:#fff;border-color:#0f766e}
+#m{margin-top:8px;min-height:20px}.err{color:#b91c1c}.ok{color:#0f766e}
+</style></head><body>
+<h1>Activate SMV Operation Master</h1>
+<p>This program is licensed to <b>one computer</b>. Send the Machine ID below to the seller and you will receive your license key.</p>
+<div class="box"><div style="color:#6b7280;font-size:12px">Machine ID of this computer</div><div class="id" id="mid">…</div><div style="margin-top:8px"><button id="cp">Copy Machine ID</button></div></div>
+<div class="box"><div style="color:#6b7280;font-size:12px;margin-bottom:6px">Paste your license key here</div><textarea id="key" placeholder="SMV1...."></textarea><div style="margin-top:8px"><button class="pri" id="go">Activate</button></div><div id="m"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+lic.info().then(i=>{$('#mid').textContent=i.machineId;if(i.reason){$('#m').className='err';$('#m').textContent=i.reason}});
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#mid').textContent)}catch(e){const r=document.createRange();r.selectNodeContents($('#mid'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}$('#cp').textContent='Copied'};
+$('#go').onclick=async()=>{$('#m').className='';$('#m').textContent='Checking…';const r=await lic.activate($('#key').value);if(r.ok){$('#m').className='ok';$('#m').textContent='Activated for '+r.name+'. Starting…'}else{$('#m').className='err';$('#m').textContent=r.reason}};
+</script></body></html>

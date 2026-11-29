@@ -1,0 +1,11 @@
+SMV OPERATION MASTER - SOFTWARE LICENSE TERMS (template for the seller)
+(This is a plain template, not legal advice. Please have a lawyer check it for your country.)
+
+1. Single user, single computer. The buyer receives one license to use the program on ONE computer, for the buyer's own use only.
+2. No resale or sharing. The buyer may not sell, rent, lend, give away, copy for others, publish, or otherwise pass on the program, the license key, or any part of them.
+3. No tampering. The buyer may not remove or bypass the license check, or reverse-engineer or modify the program.
+4. Copies. The buyer may keep backup copies of the program and of his own data for his own use on the licensed computer only.
+5. New computer. If the buyer changes computer, he must ask the seller for a new license key for the new Machine ID. (The seller decides whether this is free or paid.)
+6. Ownership. The program stays the property of the seller. The buyer owns his own data.
+7. Ending. If the buyer breaks these terms the license ends and the seller may take legal action.
+8. No warranty beyond what the law requires. The seller is not responsible for data loss; the buyer must keep backups.
